@@ -467,7 +467,8 @@ img {
 }
 .grid {
   display: grid;
-  grid-template-columns: 48px 120px 96px 96px minmax(136px, 1fr) 80px 80px 140px 48px;
+  /* Current price, Previous price, Basic daily rewards = fill (Figma: flex 1) */
+  grid-template-columns: 48px 120px repeat(3, minmax(0, 1fr)) 80px 80px 140px 48px;
   column-gap: 16px;
   align-items: center;
 }
