@@ -597,3 +597,50 @@ export function RoundList({
     </div>
   )
 }
+
+/* ───────────────────────── +PREMIUM card (Overview) ───────────────────────── */
+
+function Chip({ v }: { v: string }) {
+  return <span className="cd-chip">{v}</span>
+}
+
+export function PremiumCard({ current, next, remainingMs }: { current: number; next?: number; remainingMs?: number }) {
+  const t = useT()
+  const x = Math.max(0, Math.floor((remainingMs ?? 0) / 1000))
+  const p = (n: number) => String(n).padStart(2, '0')
+  return (
+    <div className="premium">
+      <h3 className="premium__title">+PREMIUM</h3>
+      <div className="premium__cols">
+        <div className="premium__col">
+          <span className="premium__k">{t('Current')}</span>
+          <span className="mult">x{current}</span>
+        </div>
+        <div className="premium__col">
+          <span className="premium__k">{t('Next update')}</span>
+          {next ? (
+            <span className="premium__next">
+              <span className="mult">x{next}</span>
+              <span className="cooldown">
+                <span className="cooldown__label">{t('Starts in')}</span>
+                <span className="cooldown__grp cooldown__grp--d">
+                  <Chip v={String(Math.floor(x / 86400))} />
+                  <i>D</i>
+                </span>
+                <span className="cooldown__grp">
+                  <Chip v={p(Math.floor((x % 86400) / 3600))} />
+                  <i>:</i>
+                  <Chip v={p(Math.floor((x % 3600) / 60))} />
+                  <i>:</i>
+                  <Chip v={p(x % 60)} />
+                </span>
+              </span>
+            </span>
+          ) : (
+            <span className="premium__none">{t('Not scheduled')}</span>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { LangCtx, type Lang, useT } from './i18n'
-import { RoundList, Sidebar, Tabs, Toasts, TopBar, type ToastMsg } from './components'
+import { PremiumCard, RoundList, Sidebar, Tabs, Toasts, TopBar, type ToastMsg } from './components'
 import { Overview } from './Overview'
 import { Settings, type SchedulePayload, type SingleEditPayload } from './Settings'
 import {
@@ -195,7 +195,16 @@ function Shell({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
               { id: 'settings', label: t('Settings') },
             ]}
           />
-          <RoundList
+          {tab === 'overview' ? (
+            <div className="premium-row">
+              <PremiumCard
+                current={live.round}
+                next={next?.round}
+                remainingMs={next ? new Date(next.liveAt).getTime() - now : undefined}
+              />
+            </div>
+          ) : (
+            <RoundList
             liveLabel={roundName(live.round)}
             next={
               next && {
@@ -204,7 +213,8 @@ function Shell({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
                 remaining: fmtCountdown(new Date(next.liveAt).getTime() - now),
               }
             }
-          />
+            />
+          )}
           {tab === 'overview' ? (
             <Overview key={live.round} state={state} liveRound={live.round} now={now} />
           ) : (
